@@ -116,6 +116,10 @@ export function OtpVerificationPage() {
           >
             Verify
           </Button>
+
+          <p className="text-center font-inter text-[12px] text-[var(--text-tertiary)]">
+            UI preview — enter any 6 random digits to continue.
+          </p>
         </form>
       </div>
     </AuthLayout>

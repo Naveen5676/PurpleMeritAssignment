@@ -288,6 +288,10 @@ export function ProfileCompletionPage() {
           >
             Continue
           </Button>
+
+          <p className="text-center font-inter text-[12px] text-[var(--text-tertiary)]">
+            UI preview — photo is stored locally in your browser as a Blob URL.
+          </p>
         </form>
       </AuthLayout>
 

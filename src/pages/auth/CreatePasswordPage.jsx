@@ -86,6 +86,10 @@ export function CreatePasswordPage() {
           >
             Create Account
           </Button>
+
+          <p className="text-center font-inter text-[12px] text-[var(--text-tertiary)]">
+            UI preview — enter any password matching the rules above to continue.
+          </p>
         </form>
       </div>
     </AuthLayout>

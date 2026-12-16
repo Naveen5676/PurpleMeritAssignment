@@ -20,7 +20,7 @@ import { Button } from '../../components/ui/Button'
  */
 export function AuthEntryPage() {
   const navigate = useNavigate()
-  const { flowData, updateFlowData } = useAuthFlow()
+  const { flowData, updateFlowData, showAuthToast } = useAuthFlow()
 
   // Controls which entry mode UI is displayed ('email' | 'phone')
   const [mode, setMode] = useState(flowData.authMethod || 'email')
@@ -81,14 +81,9 @@ export function AuthEntryPage() {
     navigate('/otp')
   }
 
-  /** Simulated OAuth button click -> jumps straight to Profile Completion (3f) */
+  /** Social OAuth buttons are UI-only placeholders — show under-development toast */
   const handleSocialAuth = (provider) => {
-    updateFlowData({
-      authMethod: 'email',
-      email: `${provider.toLowerCase()}.creator@example.com`,
-      accountType: 'new',
-    })
-    navigate('/profile')
+    showAuthToast(`Sign in with ${provider} is still under development.`)
   }
 
   return (
@@ -177,6 +172,10 @@ export function AuthEntryPage() {
             >
               Send Code
             </Button>
+
+            <p className="text-center font-inter text-[12px] text-[var(--text-tertiary)]">
+              UI preview — enter any valid mobile number to continue.
+            </p>
           </form>
         )}
       </div>
@@ -205,9 +204,9 @@ export function AuthEntryPage() {
             <span>Sign in with Apple</span>
           </Button>
 
-          {/* UI-only helper hint so reviewers can jump straight to Existing (3b) or New (3c) */}
+          {/* Screen-specific UI preview note */}
           <p className="pt-2 text-center font-inter text-[12px] text-[var(--text-tertiary)]">
-            UI Demo: enter <span className="font-medium text-[var(--text-secondary)]">aanya@example.com</span> for Existing User (3b), or any other email for New User (3c).
+            UI preview — enter any valid email to continue.
           </p>
         </div>
       )}

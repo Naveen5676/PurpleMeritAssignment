@@ -97,6 +97,10 @@ export function LoginPasswordPage() {
           >
             Log In
           </Button>
+
+          <p className="text-center font-inter text-[12px] text-[var(--text-tertiary)]">
+            UI preview — enter any password to continue.
+          </p>
         </form>
       </div>
     </AuthLayout>

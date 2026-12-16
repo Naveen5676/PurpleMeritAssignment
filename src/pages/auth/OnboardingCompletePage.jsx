@@ -85,13 +85,24 @@ export function OnboardingCompletePage() {
           <Button
             type="button"
             variant="brand"
+            onClick={() => navigate('/bookings/intro')}
+          >
+            Open Bookings Flow (Section 02)
+          </Button>
+          <Button
+            type="button"
+            variant="dark"
             onClick={() => navigate('/profile')}
           >
             {flowData.profile.username ? 'Edit Profile (3f)' : 'Complete Profile (3f)'}
           </Button>
-          <Button type="button" variant="dark" onClick={handleRestart}>
+          <button
+            type="button"
+            onClick={handleRestart}
+            className="cursor-pointer py-2 text-[13px] font-medium text-[var(--text-secondary)] underline transition hover:text-[var(--text-primary)]"
+          >
             Restart Auth Flow
-          </Button>
+          </button>
         </div>
       </div>
     </AuthLayout>

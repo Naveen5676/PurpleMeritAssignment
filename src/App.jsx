@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import { AuthFlowProvider } from './context/AuthFlowContext'
+import { BookingsProvider } from './context/BookingsContext'
 import { AuthEntryPage } from './pages/auth/AuthEntryPage'
 import { LoginPasswordPage } from './pages/auth/LoginPasswordPage'
 import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage'
@@ -9,39 +10,43 @@ import { CreatePasswordPage } from './pages/auth/CreatePasswordPage'
 import { OtpVerificationPage } from './pages/auth/OtpVerificationPage'
 import { ProfileCompletionPage } from './pages/auth/ProfileCompletionPage'
 import { OnboardingCompletePage } from './pages/auth/OnboardingCompletePage'
+import { BookingsIntroPage } from './pages/bookings/BookingsIntroPage'
+import { CallsLandingPage } from './pages/bookings/CallsLandingPage'
+import { AvailabilityPage } from './pages/bookings/AvailabilityPage'
 
 /**
- * Root application router for Section 01 — Creator Registration & Login.
- * Wraps all auth/onboarding routes inside AuthFlowProvider for cross-screen display data.
+ * Root application router covering:
+ * - Section 01: Creator Registration & Login (/, /login, /signup, /otp, /profile, /complete)
+ * - Section 02: Bookings (/bookings/intro, /bookings, /bookings/availability)
  */
 function App() {
   return (
     <BrowserRouter>
       <AuthFlowProvider>
-        <Routes>
-          {/* 3a — Sign In or Sign Up (Email & Mobile Number modes) */}
-          <Route path="/" element={<AuthEntryPage />} />
+        <BookingsProvider>
+          <Routes>
+            {/* Section 01 — Creator Registration & Login */}
+            <Route path="/" element={<AuthEntryPage />} />
+            <Route path="/login" element={<LoginPasswordPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/check-inbox" element={<CheckInboxPage />} />
+            <Route path="/signup" element={<CreatePasswordPage />} />
+            <Route path="/otp" element={<OtpVerificationPage />} />
+            <Route path="/profile" element={<ProfileCompletionPage />} />
+            <Route path="/complete" element={<OnboardingCompletePage />} />
 
-          {/* 3b — Existing Account Password & Recovery Flow */}
-          <Route path="/login" element={<LoginPasswordPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          <Route path="/check-inbox" element={<CheckInboxPage />} />
+            {/* Section 02 — Bookings */}
+            <Route path="/bookings/intro" element={<BookingsIntroPage />} />
+            <Route path="/bookings" element={<CallsLandingPage />} />
+            <Route
+              path="/bookings/availability"
+              element={<AvailabilityPage />}
+            />
 
-          {/* 3c — New Account Password Creation */}
-          <Route path="/signup" element={<CreatePasswordPage />} />
-
-          {/* 3e — Phone OTP Verification */}
-          <Route path="/otp" element={<OtpVerificationPage />} />
-
-          {/* 3f — Profile Completion + UI-only Crop Photo Modal */}
-          <Route path="/profile" element={<ProfileCompletionPage />} />
-
-          {/* UI-only Completion Summary */}
-          <Route path="/complete" element={<OnboardingCompletePage />} />
-
-          {/* Fallback route */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+            {/* Fallback route */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BookingsProvider>
       </AuthFlowProvider>
     </BrowserRouter>
   )

@@ -1,25 +1,19 @@
-import { NavLink } from 'react-router-dom'
+import { Info, X } from '@phosphor-icons/react'
 import authBackdrop from '../../assets/auth-backdrop.png'
-
-const ROUTE_LINKS = [
-  { to: '/', label: '3a Entry' },
-  { to: '/login', label: '3b Login' },
-  { to: '/forgot-password', label: '3b Reset' },
-  { to: '/signup', label: '3c Signup' },
-  { to: '/otp', label: '3e OTP' },
-  { to: '/profile', label: '3f Profile' },
-]
+import { useAuthFlow } from '../../context/useAuthFlow'
 
 /**
  * Shared layout shell for all Creator Registration & Login screens (3a–3f).
  * Renders the blurred Figma canvas backdrop, frosted scrim, centered card,
- * and a subtle route bar below the card for jumping directly between UI screens.
+ * and a bottom toast banner when triggered (e.g., Google/Apple sign-in UI feedback).
  */
 export function AuthLayout({
   children,
   variant = 'frosted',
   cardSize = 'auth',
 }) {
+  const { authToast, dismissAuthToast } = useAuthFlow()
+
   // Figma uses lighter blur (2px, 80% white) on 3a and heavier blur (9.3px, 50% white) on 3b-3f
   const overlayClass =
     variant === 'entry'
@@ -45,36 +39,32 @@ export function AuthLayout({
       </div>
 
       {/* Centered card viewport */}
-      <main className="relative z-10 flex min-h-screen w-full flex-col items-center justify-center gap-4 px-4 py-8 sm:px-6">
+      <main className="relative z-10 flex min-h-screen w-full flex-col items-center justify-center px-4 py-8 sm:px-6">
         <div
           className={`border border-[var(--border-default)] bg-[var(--surface-raised)] overflow-hidden ${cardClass}`}
         >
           {children}
         </div>
-
-        {/* Subtle UI preview navigation bar so every screen/route is 1 click away */}
-        <nav
-          aria-label="Screen routes"
-          className="flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[var(--border-default)] bg-white/85 px-3 py-1.5 backdrop-blur-sm"
-        >
-          {ROUTE_LINKS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                `rounded-full px-2.5 py-1 font-inter text-[11px] font-medium transition ${
-                  isActive
-                    ? 'bg-[var(--action-primary-dark)] text-white'
-                    : 'text-[var(--text-secondary)] hover:bg-[var(--surface-base)] hover:text-[var(--text-primary)]'
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
       </main>
+
+      {/* UI-only Toast Notification (e.g., Google / Apple sign-in click feedback) */}
+      {authToast && (
+        <div
+          role="status"
+          className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-[12px] bg-[var(--action-primary-dark)] px-4 py-2.5 text-[13px] font-medium text-white shadow-[0px_8px_24px_0px_#00000029]"
+        >
+          <Info size={16} weight="fill" className="shrink-0 text-amber-400" />
+          <span className="whitespace-nowrap">{authToast.message}</span>
+          <button
+            type="button"
+            onClick={dismissAuthToast}
+            aria-label="Dismiss notification"
+            className="ml-1 cursor-pointer text-white/60 transition hover:text-white"
+          >
+            <X size={14} />
+          </button>
+        </div>
+      )}
     </div>
   )
 }
