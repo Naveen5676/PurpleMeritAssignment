@@ -1,1 +1,47 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens extracted from the Figma "01 — Creator Registration & Login" section.
+ * Using CSS custom properties allows components to match Figma variables 1:1.
+ */
+:root {
+  --surface-raised: #ffffff;
+  --surface-base: #f1f0ec;
+  --action-secondary: #fafaf8;
+  --action-primary-dark: #18171d;
+  --action-primary-brand: #592eff;
+  --action-disabled-bg: #e5e5e8;
+  --action-disabled-text: #a6a6ad;
+
+  --text-primary: #353241;
+  --text-input: #17171c;
+  --text-secondary: #5f5f69;
+  --text-tertiary: #6c6c77;
+  --text-inverse: #ffffff;
+
+  --border-default: #e2e0e6;
+  --border-subtle: #f0eeeb;
+  --color-error: #db332e;
+
+  --font-geist: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-inter: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: var(--font-geist);
+    color: var(--text-primary);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-geist {
+  font-family: var(--font-geist);
+}
+
+.font-inter {
+  font-family: var(--font-inter);
+}

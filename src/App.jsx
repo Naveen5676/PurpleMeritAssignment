@@ -1,26 +1,49 @@
-import { useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
+import { AuthFlowProvider } from './context/AuthFlowContext'
+import { AuthEntryPage } from './pages/auth/AuthEntryPage'
+import { LoginPasswordPage } from './pages/auth/LoginPasswordPage'
+import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage'
+import { CheckInboxPage } from './pages/auth/CheckInboxPage'
+import { CreatePasswordPage } from './pages/auth/CreatePasswordPage'
+import { OtpVerificationPage } from './pages/auth/OtpVerificationPage'
+import { ProfileCompletionPage } from './pages/auth/ProfileCompletionPage'
+import { OnboardingCompletePage } from './pages/auth/OnboardingCompletePage'
+
+/**
+ * Root application router for Section 01 — Creator Registration & Login.
+ * Wraps all auth/onboarding routes inside AuthFlowProvider for cross-screen display data.
+ */
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-slate-950 text-slate-100 p-6">
-      <div className="max-w-md w-full rounded-2xl border border-slate-800 bg-slate-900/70 p-8 text-center shadow-xl">
-        <h1 className="text-3xl font-bold tracking-tight text-white">
-          React + Vite + Tailwind CSS
-        </h1>
-        <p className="mt-3 text-sm text-slate-400">
-          Edit <code className="rounded bg-slate-800 px-1.5 py-0.5 text-sky-400">src/App.jsx</code> and save to test HMR.
-        </p>
-        <button
-          type="button"
-          onClick={() => setCount((c) => c + 1)}
-          className="mt-6 rounded-lg bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 transition hover:bg-sky-400 cursor-pointer"
-        >
-          Count is {count}
-        </button>
-      </div>
-    </main>
+    <BrowserRouter>
+      <AuthFlowProvider>
+        <Routes>
+          {/* 3a — Sign In or Sign Up (Email & Mobile Number modes) */}
+          <Route path="/" element={<AuthEntryPage />} />
+
+          {/* 3b — Existing Account Password & Recovery Flow */}
+          <Route path="/login" element={<LoginPasswordPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/check-inbox" element={<CheckInboxPage />} />
+
+          {/* 3c — New Account Password Creation */}
+          <Route path="/signup" element={<CreatePasswordPage />} />
+
+          {/* 3e — Phone OTP Verification */}
+          <Route path="/otp" element={<OtpVerificationPage />} />
+
+          {/* 3f — Profile Completion + UI-only Crop Photo Modal */}
+          <Route path="/profile" element={<ProfileCompletionPage />} />
+
+          {/* UI-only Completion Summary */}
+          <Route path="/complete" element={<OnboardingCompletePage />} />
+
+          {/* Fallback route */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthFlowProvider>
+    </BrowserRouter>
   )
 }
 
