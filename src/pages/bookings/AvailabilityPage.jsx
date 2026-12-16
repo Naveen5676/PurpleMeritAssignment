@@ -201,7 +201,12 @@ export function AvailabilityPage() {
             <button
               type="submit"
               disabled={!isDirty || isSaving}
-              className="h-[40px] cursor-pointer rounded-[10px] bg-[var(--action-primary-dark)] px-[18px] text-[14px] font-semibold text-white transition hover:bg-[#2a2933] disabled:cursor-not-allowed disabled:bg-[var(--action-disabled-bg)] disabled:text-[var(--action-disabled-text)]"
+              style={
+                isDirty && !isSaving
+                  ? { backgroundColor: 'var(--booking-accent)' }
+                  : undefined
+              }
+              className="h-[40px] cursor-pointer rounded-[10px] px-[18px] text-[14px] font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:bg-[var(--action-disabled-bg)] disabled:text-[var(--action-disabled-text)]"
             >
               {isSaving ? 'Saving…' : 'Save changes'}
             </button>
@@ -236,9 +241,17 @@ export function AvailabilityPage() {
                         type="button"
                         onClick={() => handleToggleDay(index)}
                         aria-label={`Toggle ${dayState.day}`}
+                        style={
+                          dayState.enabled
+                            ? {
+                                backgroundColor: 'var(--booking-accent)',
+                                borderColor: 'var(--booking-accent)',
+                              }
+                            : undefined
+                        }
                         className={`flex size-[20px] shrink-0 cursor-pointer items-center justify-center rounded-[5px] border transition ${
                           dayState.enabled
-                            ? 'border-[var(--action-primary-dark)] bg-[var(--action-primary-dark)] text-white'
+                            ? 'text-white'
                             : 'border-[var(--border-default)] bg-white'
                         }`}
                       >
@@ -340,7 +353,8 @@ export function AvailabilityPage() {
                             type="button"
                             onClick={handleConfirmInlineAdd}
                             aria-label="Confirm hours"
-                            className="flex size-[28px] cursor-pointer items-center justify-center rounded-[7px] bg-[var(--action-primary-dark)] text-white"
+                            style={{ backgroundColor: 'var(--booking-accent)' }}
+                            className="flex size-[28px] cursor-pointer items-center justify-center rounded-[7px] text-white transition hover:opacity-90"
                           >
                             <Check size={14} weight="bold" />
                           </button>

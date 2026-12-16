@@ -19,6 +19,7 @@ import {
 } from '@phosphor-icons/react'
 
 import brandMark from '../../assets/brand-mark.png'
+import { getWebsiteTheme } from '../../constants/websiteTheme'
 import { useAuthFlow } from '../../context/useAuthFlow'
 import { useBookings } from '../../context/useBookings'
 
@@ -73,6 +74,7 @@ export function DashboardLayout({
       : 'Aanya Kapoor'
   const displayEmail = flowData.email || 'aanya@example.com'
   const handleSlug = flowData.profile.username || 'aanya'
+  const { accent, fontCss } = getWebsiteTheme(flowData.websiteLook)
 
   const handleNavClick = (path) => {
     setMobileMenuOpen(false)
@@ -176,9 +178,17 @@ export function DashboardLayout({
                     onClick={() => handleNavClick(item.to)}
                     className={`flex h-[42px] w-full cursor-pointer items-center justify-between rounded-[10px] px-2.5 text-[14px] transition ${
                       isActive
-                        ? 'bg-[var(--surface-base)] font-semibold text-[var(--text-primary)]'
+                        ? 'font-semibold'
                         : 'font-medium text-[var(--text-secondary)] hover:bg-[var(--action-secondary)] hover:text-[var(--text-primary)]'
                     }`}
+                    style={
+                      isActive
+                        ? {
+                            backgroundColor: 'var(--booking-accent-soft)',
+                            color: 'var(--booking-accent)',
+                          }
+                        : undefined
+                    }
                   >
                     <span className="flex items-center gap-2.5">
                       <Icon
@@ -188,7 +198,10 @@ export function DashboardLayout({
                       <span>{item.label}</span>
                     </span>
                     {item.badge && (
-                      <span className="flex size-[18px] items-center justify-center rounded-full bg-[var(--action-primary-dark)] text-[11px] font-semibold text-white">
+                      <span
+                        style={{ backgroundColor: 'var(--booking-accent)' }}
+                        className="flex size-[18px] items-center justify-center rounded-full text-[11px] font-semibold text-white"
+                      >
                         {item.badge}
                       </span>
                     )}
@@ -235,7 +248,16 @@ export function DashboardLayout({
   )
 
   return (
-    <div className="min-h-screen w-full bg-[#fafaf9] text-[var(--text-primary)]">
+    <div
+      style={{
+        fontFamily: fontCss,
+        '--booking-accent': accent.hex,
+        '--booking-accent-hover': accent.hoverHex,
+        '--booking-accent-soft': accent.softBg,
+        '--booking-accent-border': accent.border,
+      }}
+      className="min-h-screen w-full bg-[#fafaf9] text-[var(--text-primary)]"
+    >
       {/* Mobile Header */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--border-default)] bg-white px-4 py-3 lg:hidden">
         <button
@@ -258,7 +280,8 @@ export function DashboardLayout({
           <button
             type="button"
             onClick={() => handleNavClick('/bookings/availability')}
-            className="cursor-pointer rounded-lg bg-[var(--action-primary-dark)] px-2.5 py-1 text-[12px] font-medium text-white"
+            style={{ backgroundColor: 'var(--booking-accent)' }}
+            className="cursor-pointer rounded-lg px-2.5 py-1 text-[12px] font-medium text-white transition hover:opacity-90"
           >
             Availability
           </button>
@@ -310,7 +333,8 @@ export function DashboardLayout({
           <button
             type="button"
             onClick={() => showToast(`Opened creator.link/${handleSlug} preview`)}
-            className="flex cursor-pointer items-center gap-1 rounded-[8px] bg-[var(--action-primary-dark)] px-3 py-1.5 text-[13px] font-medium text-white transition hover:bg-[#2a2933]"
+            style={{ backgroundColor: 'var(--booking-accent)' }}
+            className="flex cursor-pointer items-center gap-1 rounded-[8px] px-3 py-1.5 text-[13px] font-medium text-white transition hover:opacity-90"
           >
             <ArrowUpRight size={14} />
             <span>Open</span>

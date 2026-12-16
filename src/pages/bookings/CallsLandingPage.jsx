@@ -154,9 +154,14 @@ export function CallsLandingPage() {
                 <button
                   type="button"
                   onClick={() => setNextCallState('default')}
+                  style={
+                    nextCallState === 'default'
+                      ? { backgroundColor: 'var(--booking-accent)' }
+                      : undefined
+                  }
                   className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[11px] font-medium transition ${
                     nextCallState === 'default'
-                      ? 'bg-[var(--action-primary-dark)] text-white'
+                      ? 'text-white'
                       : 'border border-[var(--border-default)] bg-white text-[var(--text-secondary)]'
                   }`}
                 >
@@ -165,9 +170,14 @@ export function CallsLandingPage() {
                 <button
                   type="button"
                   onClick={() => setNextCallState('soon')}
+                  style={
+                    nextCallState === 'soon'
+                      ? { backgroundColor: 'var(--booking-accent)' }
+                      : undefined
+                  }
                   className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[11px] font-medium transition ${
                     nextCallState === 'soon'
-                      ? 'bg-[var(--action-primary-dark)] text-white'
+                      ? 'text-white'
                       : 'border border-[var(--border-default)] bg-white text-[var(--text-secondary)]'
                   }`}
                 >
@@ -176,9 +186,14 @@ export function CallsLandingPage() {
                 <button
                   type="button"
                   onClick={() => setNextCallState('live')}
+                  style={
+                    nextCallState === 'live'
+                      ? { backgroundColor: 'var(--booking-accent)' }
+                      : undefined
+                  }
                   className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[11px] font-medium transition ${
                     nextCallState === 'live'
-                      ? 'bg-[var(--action-primary-dark)] text-white'
+                      ? 'text-white'
                       : 'border border-[var(--border-default)] bg-white text-[var(--text-secondary)]'
                   }`}
                 >
@@ -191,7 +206,8 @@ export function CallsLandingPage() {
                       prev === 'upcoming' ? 'live' : prev === 'live' ? null : 'upcoming',
                     )
                   }
-                  className="cursor-pointer rounded-full border border-[var(--border-default)] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#592eff] hover:bg-[var(--surface-base)]"
+                  style={{ color: 'var(--booking-accent)' }}
+                  className="cursor-pointer rounded-full border border-[var(--border-default)] bg-white px-2.5 py-0.5 text-[11px] font-medium hover:bg-[var(--surface-base)]"
                 >
                   {liveAlertMode ? `Alert: ${liveAlertMode} (next)` : 'C51 Alert'}
                 </button>
@@ -260,7 +276,10 @@ export function CallsLandingPage() {
                       <span className="text-[12px] font-semibold tracking-wider text-[var(--text-secondary)]">
                         NEEDS YOUR RESPONSE
                       </span>
-                      <span className="flex h-[20px] min-w-[22px] items-center justify-center rounded-full bg-[var(--action-primary-dark)] px-1.5 text-[11px] font-semibold text-white">
+                      <span
+                        style={{ backgroundColor: 'var(--booking-accent)' }}
+                        className="flex h-[20px] min-w-[22px] items-center justify-center rounded-full px-1.5 text-[11px] font-semibold text-white"
+                      >
                         {pendingRequests.length}
                       </span>
                     </div>
@@ -357,7 +376,8 @@ export function CallsLandingPage() {
                               <button
                                 type="button"
                                 onClick={() => acceptRequest(req.id)}
-                                className="h-[33px] cursor-pointer rounded-[8px] bg-[var(--action-primary-dark)] px-[14px] text-[13px] font-semibold text-white transition hover:bg-[#2a2933]"
+                                style={{ backgroundColor: 'var(--booking-accent)' }}
+                                className="h-[33px] cursor-pointer rounded-[8px] px-[14px] text-[13px] font-semibold text-white transition hover:opacity-90"
                               >
                                 Accept
                               </button>
@@ -540,12 +560,15 @@ export function CallsLandingPage() {
                         : `Opened pre-call lobby for ${nextCall.name}`,
                     )
                   }
+                  style={
+                    nextCallState !== 'default'
+                      ? { backgroundColor: 'var(--booking-accent)' }
+                      : undefined
+                  }
                   className={`mt-4 flex h-[36px] w-full cursor-pointer items-center justify-center rounded-[8px] text-[13px] font-semibold transition ${
                     nextCallState === 'default'
                       ? 'bg-[var(--surface-base)] text-[var(--text-primary)] hover:bg-[#e7e5df]'
-                      : nextCallState === 'live'
-                        ? 'bg-[#592eff] text-white hover:bg-[#4920eb]'
-                        : 'bg-[var(--action-primary-dark)] text-white hover:bg-[#2a2933]'
+                      : 'text-white hover:opacity-90'
                   }`}
                 >
                   {nextCallState === 'live' ? 'Join now' : 'Open lobby'}
@@ -563,7 +586,12 @@ export function CallsLandingPage() {
 
             {/* AI Banner (3:4086) */}
             <div className="flex items-center gap-3 rounded-[16px] border border-[var(--border-default)] bg-white px-[17px] py-[13px]">
-              <Sparkle size={16} weight="fill" className="shrink-0 text-[#592eff]" />
+              <Sparkle
+                size={16}
+                weight="fill"
+                style={{ color: 'var(--booking-accent)' }}
+                className="shrink-0"
+              />
               <p className="min-w-0 flex-1 text-[13px] leading-snug text-[var(--text-primary)]">
                 Your AI agent spoke with 2 brands — Zomato &amp; Nykaa
               </p>

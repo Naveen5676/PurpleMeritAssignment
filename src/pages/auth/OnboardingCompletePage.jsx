@@ -85,7 +85,7 @@ export function OnboardingCompletePage() {
           <Button
             type="button"
             variant="brand"
-            onClick={() => navigate('/bookings/intro')}
+            onClick={() => navigate('/bookings')}
           >
             Open Bookings Flow (Section 02)
           </Button>

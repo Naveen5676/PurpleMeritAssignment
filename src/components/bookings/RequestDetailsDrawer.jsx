@@ -159,7 +159,8 @@ export function RequestDetailsDrawer({
               <button
                 type="button"
                 onClick={() => onAccept(item.id)}
-                className="h-[40px] cursor-pointer rounded-[8px] bg-[var(--action-primary-dark)] px-[18px] text-[14px] font-semibold text-white transition hover:bg-[#2a2933]"
+                style={{ backgroundColor: 'var(--booking-accent)' }}
+                className="h-[40px] cursor-pointer rounded-[8px] px-[18px] text-[14px] font-semibold text-white transition hover:opacity-90"
               >
                 Accept
               </button>
@@ -176,7 +177,8 @@ export function RequestDetailsDrawer({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-[40px] cursor-pointer rounded-[8px] bg-[var(--action-primary-dark)] px-5 text-[14px] font-semibold text-white transition hover:bg-[#2a2933]"
+                style={{ backgroundColor: 'var(--booking-accent)' }}
+                className="h-[40px] cursor-pointer rounded-[8px] px-5 text-[14px] font-semibold text-white transition hover:opacity-90"
               >
                 Done
               </button>

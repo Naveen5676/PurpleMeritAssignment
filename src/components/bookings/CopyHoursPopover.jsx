@@ -63,9 +63,17 @@ export function CopyHoursPopover({ sourceDay, allDays, onCancel, onApply }) {
             >
               <span className="flex items-center gap-2.5">
                 <span
+                  style={
+                    checked
+                      ? {
+                          backgroundColor: 'var(--booking-accent)',
+                          borderColor: 'var(--booking-accent)',
+                        }
+                      : undefined
+                  }
                   className={`flex size-[18px] items-center justify-center rounded-[5px] border transition ${
                     checked
-                      ? 'border-[var(--action-primary-dark)] bg-[var(--action-primary-dark)] text-white'
+                      ? 'text-white'
                       : 'border-[var(--border-default)] bg-white'
                   }`}
                 >
@@ -103,8 +111,13 @@ export function CopyHoursPopover({ sourceDay, allDays, onCancel, onApply }) {
         <button
           type="button"
           disabled={selectedDays.length === 0 || allSelectedAlreadyMatch}
+          style={
+            selectedDays.length > 0 && !allSelectedAlreadyMatch
+              ? { backgroundColor: 'var(--booking-accent)' }
+              : undefined
+          }
           onClick={() => onApply(selectedDays)}
-          className="h-[33px] cursor-pointer rounded-[8px] bg-[var(--action-primary-dark)] px-3 text-[13px] font-medium text-white transition hover:bg-[#2a2933] disabled:cursor-not-allowed disabled:bg-[var(--action-disabled-bg)] disabled:text-[var(--action-disabled-text)]"
+          className="h-[33px] cursor-pointer rounded-[8px] px-3 text-[13px] font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:bg-[var(--action-disabled-bg)] disabled:text-[var(--action-disabled-text)]"
         >
           Copy to {selectedDays.length} {selectedDays.length === 1 ? 'day' : 'days'}
         </button>

@@ -18,6 +18,10 @@ const initialFlowState = {
     lastName: '',
     username: '',
   },
+  websiteLook: {
+    accentColor: 'purple',
+    fontFamily: 'Geist',
+  },
 }
 
 export function AuthFlowProvider({ children }) {

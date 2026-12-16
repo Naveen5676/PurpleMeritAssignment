@@ -9,6 +9,7 @@ import { CheckInboxPage } from './pages/auth/CheckInboxPage'
 import { CreatePasswordPage } from './pages/auth/CreatePasswordPage'
 import { OtpVerificationPage } from './pages/auth/OtpVerificationPage'
 import { ProfileCompletionPage } from './pages/auth/ProfileCompletionPage'
+import { WebsitePreviewPage } from './pages/auth/WebsitePreviewPage'
 import { OnboardingCompletePage } from './pages/auth/OnboardingCompletePage'
 import { BookingsIntroPage } from './pages/bookings/BookingsIntroPage'
 import { CallsLandingPage } from './pages/bookings/CallsLandingPage'
@@ -33,6 +34,7 @@ function App() {
             <Route path="/signup" element={<CreatePasswordPage />} />
             <Route path="/otp" element={<OtpVerificationPage />} />
             <Route path="/profile" element={<ProfileCompletionPage />} />
+            <Route path="/website-preview" element={<WebsitePreviewPage />} />
             <Route path="/complete" element={<OnboardingCompletePage />} />
 
             {/* Section 02 — Bookings */}

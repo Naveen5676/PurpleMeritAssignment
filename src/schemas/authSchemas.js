@@ -80,3 +80,9 @@ export const profileSchema = z.object({
       'Use only letters, numbers, dots, underscores, or hyphens.',
     ),
 })
+
+/** 3g (Your Website Customize Panel): validates selected accent color and font family */
+export const websiteCustomizeSchema = z.object({
+  accentColor: z.enum(['purple', 'charcoal', 'orange', 'red']),
+  fontFamily: z.enum(['Geist', 'Figtree', 'DM Sans', 'Urbanist']),
+})

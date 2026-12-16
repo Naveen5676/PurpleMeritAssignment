@@ -45,7 +45,8 @@ export function UnsavedChangesModal({
           <button
             type="button"
             onClick={onSaveAndLeave}
-            className="h-[42px] cursor-pointer rounded-[8px] bg-[var(--action-primary-dark)] text-[14px] font-semibold text-white transition hover:bg-[#2a2933]"
+            style={{ backgroundColor: 'var(--booking-accent)' }}
+            className="h-[42px] cursor-pointer rounded-[8px] text-[14px] font-semibold text-white transition hover:opacity-90"
           >
             Save and leave
           </button>

@@ -31,8 +31,9 @@ export function CallNotificationToast({
               <span className="size-[8px] rounded-full bg-emerald-500" />
             )}
             <span
+              style={!isLive ? { color: 'var(--booking-accent)' } : undefined}
               className={`text-[11px] font-bold tracking-wider ${
-                isLive ? 'text-emerald-700' : 'text-[#592eff]'
+                isLive ? 'text-emerald-700' : ''
               }`}
             >
               {isLive ? 'LIVE NOW' : 'STARTS IN 10 MIN'}
@@ -70,7 +71,8 @@ export function CallNotificationToast({
         <button
           type="button"
           onClick={onOpenLobby}
-          className="flex h-[35px] cursor-pointer items-center justify-center gap-1.5 rounded-[8px] bg-[var(--action-primary-dark)] text-[13px] font-medium text-white transition hover:bg-[#2a2933]"
+          style={{ backgroundColor: 'var(--booking-accent)' }}
+          className="flex h-[35px] cursor-pointer items-center justify-center gap-1.5 rounded-[8px] text-[13px] font-medium text-white transition hover:opacity-90"
         >
           <VideoCamera size={14} />
           <span>{isLive ? 'Join now' : 'Open lobby'}</span>

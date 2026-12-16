@@ -137,7 +137,7 @@ export function ProfileCompletionPage() {
         username: values.username.trim().toLowerCase(),
       },
     })
-    navigate('/complete')
+    navigate('/website-preview')
   }
 
   const avatarError = errors.avatarUrl?.message

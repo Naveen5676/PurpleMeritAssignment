@@ -47,7 +47,10 @@ export function BookingsIntroPage() {
         {/* Intro Hero Card (1094x404) */}
         <section className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[20px] border border-[var(--border-default)] bg-white p-6 sm:p-10 lg:grid-cols-[1.25fr_360px]">
           <div className="flex flex-col items-start gap-4">
-            <span className="text-[12px] font-semibold tracking-wider text-[#592eff]">
+            <span
+              style={{ color: 'var(--booking-accent)' }}
+              className="text-[12px] font-semibold tracking-wider"
+            >
               BOOKINGS · 1:1 CALLS
             </span>
             <h2 className="max-w-[492px] text-[30px] font-bold leading-[1.18] tracking-tight text-[var(--text-primary)] sm:text-[36px]">
@@ -61,7 +64,8 @@ export function BookingsIntroPage() {
               <button
                 type="button"
                 onClick={() => navigate('/bookings/availability')}
-                className="flex h-[48px] cursor-pointer items-center gap-2 rounded-[10px] bg-[var(--action-primary-dark)] px-[22px] text-[15px] font-semibold text-white transition hover:bg-[#2a2933]"
+                style={{ backgroundColor: 'var(--booking-accent)' }}
+                className="flex h-[48px] cursor-pointer items-center gap-2 rounded-[10px] px-[22px] text-[15px] font-semibold text-white transition hover:opacity-90"
               >
                 <span>Set up bookings</span>
                 <ArrowUpRight size={16} />
@@ -104,7 +108,10 @@ export function BookingsIntroPage() {
                   <span className="flex h-[34px] items-center justify-center rounded-[8px] border border-[var(--border-default)] text-[12px] font-semibold text-[var(--text-primary)]">
                     Decline
                   </span>
-                  <span className="flex h-[34px] items-center justify-center rounded-[8px] bg-[var(--action-primary-dark)] text-[12px] font-semibold text-white">
+                  <span
+                    style={{ backgroundColor: 'var(--booking-accent)' }}
+                    className="flex h-[34px] items-center justify-center rounded-[8px] text-[12px] font-semibold text-white"
+                  >
                     Accept
                   </span>
                 </div>
@@ -112,7 +119,10 @@ export function BookingsIntroPage() {
 
               {/* Brand Collab Floating Tag */}
               <div className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-white px-3 py-1.5 text-[12px] font-medium text-[var(--text-primary)] shadow-sm">
-                <Handshake size={13} className="text-[#592eff]" />
+                <Handshake
+                  size={13}
+                  style={{ color: 'var(--booking-accent)' }}
+                />
                 <span>Nike wants a collab call</span>
               </div>
             </div>
@@ -129,9 +139,14 @@ export function BookingsIntroPage() {
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1">
                 <span
+                  style={
+                    completedSteps >= 1
+                      ? { backgroundColor: 'var(--booking-accent)' }
+                      : undefined
+                  }
                   className={`h-[4px] w-[28px] rounded-full ${
                     completedSteps >= 1
-                      ? 'bg-[#592eff]'
+                      ? ''
                       : 'bg-[var(--border-default)]'
                   }`}
                 />

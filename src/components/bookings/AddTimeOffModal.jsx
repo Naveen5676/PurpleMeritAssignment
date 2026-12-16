@@ -161,14 +161,19 @@ export function AddTimeOffModal({ isOpen, existingTimeOff, onCancel, onAdd }) {
                   key={day}
                   type="button"
                   onClick={() => handleDayClick(day)}
-                  className={`mx-auto flex h-[36px] w-full max-w-[44px] cursor-pointer items-center justify-center rounded-[8px] font-medium transition ${
+                  style={
                     isEndpoint
-                      ? 'bg-[var(--action-primary-dark)] text-white'
+                      ? { backgroundColor: 'var(--booking-accent)', color: '#ffffff' }
                       : isSelected
-                        ? 'bg-[var(--surface-base)] text-[var(--text-primary)]'
-                        : alreadyOff
-                          ? 'bg-neutral-100 text-[var(--text-tertiary)] line-through'
-                          : 'text-[var(--text-primary)] hover:bg-[var(--surface-base)]'
+                        ? { backgroundColor: 'var(--booking-accent-soft)' }
+                        : undefined
+                  }
+                  className={`mx-auto flex h-[36px] w-full max-w-[44px] cursor-pointer items-center justify-center rounded-[8px] font-medium transition ${
+                    isEndpoint || isSelected
+                      ? 'text-[var(--text-primary)]'
+                      : alreadyOff
+                        ? 'bg-neutral-100 text-[var(--text-tertiary)] line-through'
+                        : 'text-[var(--text-primary)] hover:bg-[var(--surface-base)]'
                   }`}
                 >
                   {day}
@@ -244,7 +249,8 @@ export function AddTimeOffModal({ isOpen, existingTimeOff, onCancel, onAdd }) {
           </button>
           <button
             type="submit"
-            className="h-[40px] cursor-pointer rounded-[8px] bg-[var(--action-primary-dark)] px-[18px] text-[14px] font-semibold text-white transition hover:bg-[#2a2933]"
+            style={{ backgroundColor: 'var(--booking-accent)' }}
+            className="h-[40px] cursor-pointer rounded-[8px] px-[18px] text-[14px] font-semibold text-white transition hover:opacity-90"
           >
             Add time off
           </button>

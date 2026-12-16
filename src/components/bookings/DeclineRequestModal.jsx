@@ -102,9 +102,17 @@ export function DeclineRequestModal({ request, onCancel, onConfirmDecline }) {
                       shouldDirty: true,
                     })
                   }
+                  style={
+                    active
+                      ? {
+                          backgroundColor: 'var(--booking-accent)',
+                          borderColor: 'var(--booking-accent)',
+                        }
+                      : undefined
+                  }
                   className={`cursor-pointer rounded-full border px-3 py-1.5 text-[13px] font-medium transition ${
                     active
-                      ? 'border-[var(--action-primary-dark)] bg-[var(--action-primary-dark)] text-white'
+                      ? 'text-white'
                       : 'border-[var(--border-default)] bg-white text-[var(--text-primary)] hover:bg-[var(--surface-base)]'
                   }`}
                 >
@@ -175,9 +183,17 @@ export function DeclineRequestModal({ request, onCancel, onConfirmDecline }) {
             {...register('sendBookingLink')}
           />
           <span
+            style={
+              sendBookingLink
+                ? {
+                    backgroundColor: 'var(--booking-accent)',
+                    borderColor: 'var(--booking-accent)',
+                  }
+                : undefined
+            }
             className={`mt-0.5 flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border transition ${
               sendBookingLink
-                ? 'border-[var(--action-primary-dark)] bg-[var(--action-primary-dark)] text-white'
+                ? 'text-white'
                 : 'border-[var(--border-default)] bg-white'
             }`}
           >
@@ -210,7 +226,8 @@ export function DeclineRequestModal({ request, onCancel, onConfirmDecline }) {
           </button>
           <button
             type="submit"
-            className="h-[40px] cursor-pointer rounded-[8px] bg-[var(--action-primary-dark)] px-[18px] text-[14px] font-semibold text-white transition hover:bg-[#2a2933]"
+            style={{ backgroundColor: 'var(--booking-accent)' }}
+            className="h-[40px] cursor-pointer rounded-[8px] px-[18px] text-[14px] font-semibold text-white transition hover:opacity-90"
           >
             Decline request
           </button>
