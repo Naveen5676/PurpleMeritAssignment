@@ -98,16 +98,25 @@ export function ProfileCompletionPage() {
     setPendingPhoto(null)
   }
 
-  /** Commits the local Blob URL and File object into react-hook-form */
-  const handleSavePhoto = () => {
+  /** Commits the cropped local Blob URL and File metadata into react-hook-form */
+  const handleSavePhoto = (croppedBlobUrl) => {
     if (!pendingPhoto) return
 
-    // Revoke previous Blob URL if replacing an existing photo
-    if (avatarUrl && avatarUrl.startsWith('blob:') && avatarUrl !== pendingPhoto.blobUrl) {
+    // Revoke previous saved Blob URL if replacing an existing photo
+    if (avatarUrl && avatarUrl.startsWith('blob:') && avatarUrl !== croppedBlobUrl) {
       URL.revokeObjectURL(avatarUrl)
     }
 
-    setValue('avatarUrl', pendingPhoto.blobUrl, {
+    // Revoke uncropped temporary Blob URL once the cropped Blob has been produced
+    if (
+      pendingPhoto.blobUrl &&
+      pendingPhoto.blobUrl.startsWith('blob:') &&
+      pendingPhoto.blobUrl !== croppedBlobUrl
+    ) {
+      URL.revokeObjectURL(pendingPhoto.blobUrl)
+    }
+
+    setValue('avatarUrl', croppedBlobUrl, {
       shouldDirty: true,
       shouldValidate: true,
     })

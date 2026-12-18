@@ -1,20 +1,43 @@
 import { useState } from 'react'
+import Cropper from 'react-easy-crop'
+import 'react-easy-crop/react-easy-crop.css'
 import { Image as ImageIcon } from '@phosphor-icons/react'
+
 import sampleAvatar from '../../assets/sample-avatar.png'
+import { getCroppedBlobUrl } from '../../utils/cropImage'
 import { Button } from './Button'
 
 /**
- * UI-only Crop Photo modal matching Figma 3f — Crop Photo (After Upload) (1:2506).
- * Displays the user's selected local Blob URL inside the circular crop ring with a zoom slider UI.
- * Clicking "Save Photo" closes the modal and confirms the Blob preview URL (no canvas processing).
+ * Crop Photo modal matching Figma 3f — Crop Photo (After Upload) (1:2506).
+ * Powered by react-easy-crop for drag-to-pan, touch/wheel zoom, and circular mask.
+ * Clicking "Save Photo" exports the exact cropped region locally as a Blob URL.
  */
 export function CropPhotoModal({ isOpen, previewSrc, onCancel, onSave }) {
-  // Visual-only zoom slider value for previewing the UI control
+  const [crop, setCrop] = useState({ x: 0, y: 0 })
   const [zoom, setZoom] = useState(1)
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState(null)
+  const [isSaving, setIsSaving] = useState(false)
 
   if (!isOpen) return null
 
   const displayImage = previewSrc || sampleAvatar
+
+  const handleConfirmSave = async () => {
+    if (!croppedAreaPixels) {
+      onSave(displayImage)
+      return
+    }
+    try {
+      setIsSaving(true)
+      const croppedBlobUrl = await getCroppedBlobUrl(
+        displayImage,
+        croppedAreaPixels,
+      )
+      onSave(croppedBlobUrl)
+    } finally {
+      setIsSaving(false)
+    }
+  }
 
   return (
     <div
@@ -32,24 +55,30 @@ export function CropPhotoModal({ isOpen, previewSrc, onCancel, onSave }) {
         </h2>
 
         <p className="text-center text-[13px] font-normal leading-normal text-[var(--text-secondary)]">
-          For best results, use a PNG or JPG image at least 300 × 300px.
+          Drag to reposition or use the slider to zoom. Best with PNG or JPG at least 300 × 300px.
         </p>
 
-        {/* 376x376 preview area with circular crop ring mask */}
+        {/* 376x376 interactive circular cropper powered by react-easy-crop */}
         <div className="relative aspect-square w-full max-w-[376px] overflow-hidden rounded-[12px] bg-[#18171d]">
-          <img
-            src={displayImage}
-            alt="Crop preview"
-            style={{ transform: `scale(${zoom})` }}
-            className="size-full object-cover transition-transform duration-150"
+          <Cropper
+            image={displayImage}
+            crop={crop}
+            zoom={zoom}
+            minZoom={1}
+            maxZoom={3}
+            aspect={1}
+            cropShape="round"
+            showGrid={false}
+            onCropChange={setCrop}
+            onZoomChange={setZoom}
+            onCropComplete={(_, pixels) => setCroppedAreaPixels(pixels)}
+            style={{
+              cropAreaStyle: {
+                border: '2px solid #ffffff',
+                color: 'rgba(0, 0, 0, 0.48)',
+              },
+            }}
           />
-          {/* Dimmed outer mask leaving a crisp 280px-equivalent circular window */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex items-center justify-center"
-          >
-            <div className="size-[74.5%] rounded-full border-2 border-white shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]" />
-          </div>
         </div>
 
         {/* Zoom slider matching Figma 1:2535 */}
@@ -60,9 +89,9 @@ export function CropPhotoModal({ isOpen, previewSrc, onCancel, onSave }) {
           />
           <input
             type="range"
-            min="1"
-            max="2.2"
-            step="0.05"
+            min={1}
+            max={3}
+            step={0.05}
             value={zoom}
             onChange={(e) => setZoom(Number(e.target.value))}
             aria-label="Zoom photo"
@@ -78,18 +107,20 @@ export function CropPhotoModal({ isOpen, previewSrc, onCancel, onSave }) {
         <div className="flex w-full items-center gap-[12px]">
           <button
             type="button"
+            disabled={isSaving}
             onClick={onCancel}
-            className="flex-1 cursor-pointer py-[14px] text-center text-[14px] font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+            className="flex-1 cursor-pointer py-[14px] text-center text-[14px] font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] disabled:opacity-50"
           >
             Cancel
           </button>
           <Button
             type="button"
             variant="dark"
-            onClick={() => onSave(displayImage)}
+            disabled={isSaving}
+            onClick={handleConfirmSave}
             className="flex-1 font-inter font-medium"
           >
-            Save Photo
+            {isSaving ? 'Saving…' : 'Save Photo'}
           </Button>
         </div>
       </div>
