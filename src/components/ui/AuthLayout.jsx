@@ -33,6 +33,7 @@ export function AuthLayout({
         <img
           src={authBackdrop}
           alt=""
+          decoding="async"
           className="size-full object-cover"
         />
         <div className={`absolute inset-0 ${overlayClass}`} />

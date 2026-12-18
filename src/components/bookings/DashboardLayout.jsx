@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import {
   ArrowUpRight,
@@ -19,7 +19,10 @@ import {
 } from '@phosphor-icons/react'
 
 import brandMark from '../../assets/brand-mark.png'
-import { getWebsiteTheme } from '../../constants/websiteTheme'
+import {
+  ensurePreviewFontsLoaded,
+  getWebsiteTheme,
+} from '../../constants/websiteTheme'
 import { useAuthFlow } from '../../context/useAuthFlow'
 import { useBookings } from '../../context/useBookings'
 
@@ -67,6 +70,14 @@ export function DashboardLayout({
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [copiedLink, setCopiedLink] = useState(false)
+  const copyTimerRef = useRef(null)
+
+  useEffect(() => {
+    ensurePreviewFontsLoaded()
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }
+  }, [])
 
   const displayName =
     flowData.profile.firstName && flowData.profile.lastName
@@ -91,8 +102,9 @@ export function DashboardLayout({
 
   const handleCopyBookingLink = () => {
     navigator.clipboard?.writeText(`https://creator.link/${handleSlug}`).catch(() => {})
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
     setCopiedLink(true)
-    setTimeout(() => setCopiedLink(false), 2000)
+    copyTimerRef.current = setTimeout(() => setCopiedLink(false), 2000)
   }
 
   const sidebarContent = (

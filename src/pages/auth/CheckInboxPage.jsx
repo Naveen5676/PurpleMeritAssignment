@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft } from '@phosphor-icons/react'
 
@@ -15,10 +15,18 @@ export function CheckInboxPage() {
   const navigate = useNavigate()
   const { flowData } = useAuthFlow()
   const [resent, setResent] = useState(false)
+  const timerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+    }
+  }, [])
 
   const handleResend = () => {
+    if (timerRef.current) clearTimeout(timerRef.current)
     setResent(true)
-    setTimeout(() => setResent(false), 3000)
+    timerRef.current = setTimeout(() => setResent(false), 3000)
   }
 
   return (

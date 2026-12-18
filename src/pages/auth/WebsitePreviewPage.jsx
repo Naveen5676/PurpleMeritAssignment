@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useNavigate } from 'react-router-dom'
@@ -10,7 +11,11 @@ import {
 
 import { useAuthFlow } from '../../context/useAuthFlow'
 import { websiteCustomizeSchema } from '../../schemas/authSchemas'
-import { ACCENT_THEMES, FONT_FAMILIES } from '../../constants/websiteTheme'
+import {
+  ACCENT_THEMES,
+  FONT_FAMILIES,
+  ensurePreviewFontsLoaded,
+} from '../../constants/websiteTheme'
 import { CreatorSitePreview } from '../../components/auth/CreatorSitePreview'
 
 const COLOR_SWATCHES = [
@@ -41,6 +46,10 @@ const VALUE_PROPS = [
 export function WebsitePreviewPage() {
   const navigate = useNavigate()
   const { flowData, updateFlowData } = useAuthFlow()
+
+  useEffect(() => {
+    ensurePreviewFontsLoaded()
+  }, [])
 
   const { control, setValue, handleSubmit } = useForm({
     resolver: zodResolver(websiteCustomizeSchema),

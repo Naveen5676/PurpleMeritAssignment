@@ -43,3 +43,21 @@ export function getWebsiteTheme(websiteLook) {
     FONT_FAMILIES[websiteLook?.fontFamily] || FONT_FAMILIES.Geist
   return { accent, fontCss }
 }
+
+const PREVIEW_FONTS_LINK_ID = 'creators-preview-fonts'
+
+/**
+ * Lazily injects Figtree, DM Sans, and Urbanist fonts only when visiting 3g or Bookings,
+ * avoiding extra font downloads on the initial Auth screens.
+ */
+export function ensurePreviewFontsLoaded() {
+  if (typeof document === 'undefined') return
+  if (document.getElementById(PREVIEW_FONTS_LINK_ID)) return
+
+  const link = document.createElement('link')
+  link.id = PREVIEW_FONTS_LINK_ID
+  link.rel = 'stylesheet'
+  link.href =
+    'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700&display=swap'
+  document.head.appendChild(link)
+}

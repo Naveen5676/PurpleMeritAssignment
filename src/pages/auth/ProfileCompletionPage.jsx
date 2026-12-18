@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { Suspense, lazy, useRef, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useNavigate } from 'react-router-dom'
@@ -12,7 +12,13 @@ import {
 import { AuthLayout } from '../../components/ui/AuthLayout'
 import { TextField } from '../../components/ui/TextField'
 import { Button } from '../../components/ui/Button'
-import { CropPhotoModal } from '../../components/ui/CropPhotoModal'
+
+// Lazy-load CropPhotoModal (and react-easy-crop) only when a user picks a photo
+const CropPhotoModal = lazy(() =>
+  import('../../components/ui/CropPhotoModal').then((mod) => ({
+    default: mod.CropPhotoModal,
+  })),
+)
 
 /**
  * 3f — Profile Completion (Creator) — PRO-001 / PRO-002 / Upload Error (1:1680)
@@ -304,14 +310,18 @@ export function ProfileCompletionPage() {
         </form>
       </AuthLayout>
 
-      {/* UI-only Crop Photo modal (1:2506) displaying the selected local Blob URL */}
-      <CropPhotoModal
-        key={pendingPhoto?.blobUrl || 'crop-modal'}
-        isOpen={Boolean(pendingPhoto)}
-        previewSrc={pendingPhoto?.blobUrl}
-        onCancel={handleCancelCrop}
-        onSave={handleSavePhoto}
-      />
+      {/* Lazy-loaded Crop Photo modal (1:2506) displaying the selected local Blob URL */}
+      {pendingPhoto && (
+        <Suspense fallback={null}>
+          <CropPhotoModal
+            key={pendingPhoto.blobUrl}
+            isOpen
+            previewSrc={pendingPhoto.blobUrl}
+            onCancel={handleCancelCrop}
+            onSave={handleSavePhoto}
+          />
+        </Suspense>
+      )}
     </>
   )
 }

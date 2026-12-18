@@ -1,30 +1,90 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { Suspense, lazy } from 'react'
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 
 import { AuthFlowProvider } from './context/AuthFlowContext'
 import { BookingsProvider } from './context/BookingsContext'
 import { AuthEntryPage } from './pages/auth/AuthEntryPage'
-import { LoginPasswordPage } from './pages/auth/LoginPasswordPage'
-import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage'
-import { CheckInboxPage } from './pages/auth/CheckInboxPage'
-import { CreatePasswordPage } from './pages/auth/CreatePasswordPage'
-import { OtpVerificationPage } from './pages/auth/OtpVerificationPage'
-import { ProfileCompletionPage } from './pages/auth/ProfileCompletionPage'
-import { WebsitePreviewPage } from './pages/auth/WebsitePreviewPage'
-import { OnboardingCompletePage } from './pages/auth/OnboardingCompletePage'
-import { BookingsIntroPage } from './pages/bookings/BookingsIntroPage'
-import { CallsLandingPage } from './pages/bookings/CallsLandingPage'
-import { AvailabilityPage } from './pages/bookings/AvailabilityPage'
+
+// Helper for lazy-loading named page exports cleanly
+const lazyNamed = (importer, exportName) =>
+  lazy(() => importer().then((mod) => ({ default: mod[exportName] })))
+
+// Secondary Section 01 routes (loaded on demand)
+const LoginPasswordPage = lazyNamed(
+  () => import('./pages/auth/LoginPasswordPage'),
+  'LoginPasswordPage',
+)
+const ForgotPasswordPage = lazyNamed(
+  () => import('./pages/auth/ForgotPasswordPage'),
+  'ForgotPasswordPage',
+)
+const CheckInboxPage = lazyNamed(
+  () => import('./pages/auth/CheckInboxPage'),
+  'CheckInboxPage',
+)
+const CreatePasswordPage = lazyNamed(
+  () => import('./pages/auth/CreatePasswordPage'),
+  'CreatePasswordPage',
+)
+const OtpVerificationPage = lazyNamed(
+  () => import('./pages/auth/OtpVerificationPage'),
+  'OtpVerificationPage',
+)
+const ProfileCompletionPage = lazyNamed(
+  () => import('./pages/auth/ProfileCompletionPage'),
+  'ProfileCompletionPage',
+)
+const WebsitePreviewPage = lazyNamed(
+  () => import('./pages/auth/WebsitePreviewPage'),
+  'WebsitePreviewPage',
+)
+const OnboardingCompletePage = lazyNamed(
+  () => import('./pages/auth/OnboardingCompletePage'),
+  'OnboardingCompletePage',
+)
+
+// Section 02 — Bookings routes (loaded on demand)
+const BookingsIntroPage = lazyNamed(
+  () => import('./pages/bookings/BookingsIntroPage'),
+  'BookingsIntroPage',
+)
+const CallsLandingPage = lazyNamed(
+  () => import('./pages/bookings/CallsLandingPage'),
+  'CallsLandingPage',
+)
+const AvailabilityPage = lazyNamed(
+  () => import('./pages/bookings/AvailabilityPage'),
+  'AvailabilityPage',
+)
+
+/** Lightweight fallback displayed briefly while a lazy route chunk downloads */
+function RouteFallback() {
+  return (
+    <div className="flex min-h-screen w-full items-center justify-center bg-[#fafaf9]">
+      <div className="size-7 animate-spin rounded-full border-2 border-[#e2e0e6] border-t-[#18171d]" />
+    </div>
+  )
+}
+
+/** Scopes BookingsProvider strictly to /bookings/* routes so auth pages don't mount Bookings state */
+function BookingsScopeLayout() {
+  return (
+    <BookingsProvider>
+      <Outlet />
+    </BookingsProvider>
+  )
+}
 
 /**
  * Root application router covering:
- * - Section 01: Creator Registration & Login (/, /login, /signup, /otp, /profile, /complete)
+ * - Section 01: Creator Registration & Login (/, /login, /signup, /otp, /profile, /website-preview, /complete)
  * - Section 02: Bookings (/bookings/intro, /bookings, /bookings/availability)
  */
 function App() {
   return (
     <BrowserRouter>
       <AuthFlowProvider>
-        <BookingsProvider>
+        <Suspense fallback={<RouteFallback />}>
           <Routes>
             {/* Section 01 — Creator Registration & Login */}
             <Route path="/" element={<AuthEntryPage />} />
@@ -37,18 +97,17 @@ function App() {
             <Route path="/website-preview" element={<WebsitePreviewPage />} />
             <Route path="/complete" element={<OnboardingCompletePage />} />
 
-            {/* Section 02 — Bookings */}
-            <Route path="/bookings/intro" element={<BookingsIntroPage />} />
-            <Route path="/bookings" element={<CallsLandingPage />} />
-            <Route
-              path="/bookings/availability"
-              element={<AvailabilityPage />}
-            />
+            {/* Section 02 — Bookings (scoped provider) */}
+            <Route path="/bookings" element={<BookingsScopeLayout />}>
+              <Route index element={<CallsLandingPage />} />
+              <Route path="intro" element={<BookingsIntroPage />} />
+              <Route path="availability" element={<AvailabilityPage />} />
+            </Route>
 
             {/* Fallback route */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </BookingsProvider>
+        </Suspense>
       </AuthFlowProvider>
     </BrowserRouter>
   )

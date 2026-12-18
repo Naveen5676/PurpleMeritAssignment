@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AuthFlowContext } from './useAuthFlow'
 
 /**
@@ -29,11 +29,19 @@ export function AuthFlowProvider({ children }) {
   const [authToast, setAuthToast] = useState(null)
   const toastTimerRef = useRef(null)
 
-  const updateFlowData = (patch) => {
-    setFlowData((prev) => ({ ...prev, ...patch }))
-  }
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) {
+        clearTimeout(toastTimerRef.current)
+      }
+    }
+  }, [])
 
-  const showAuthToast = (message) => {
+  const updateFlowData = useCallback((patch) => {
+    setFlowData((prev) => ({ ...prev, ...patch }))
+  }, [])
+
+  const showAuthToast = useCallback((message) => {
     if (toastTimerRef.current) {
       clearTimeout(toastTimerRef.current)
     }
@@ -41,16 +49,16 @@ export function AuthFlowProvider({ children }) {
     toastTimerRef.current = setTimeout(() => {
       setAuthToast(null)
     }, 3500)
-  }
+  }, [])
 
-  const dismissAuthToast = () => {
+  const dismissAuthToast = useCallback(() => {
     if (toastTimerRef.current) {
       clearTimeout(toastTimerRef.current)
     }
     setAuthToast(null)
-  }
+  }, [])
 
-  const resetFlowData = () => {
+  const resetFlowData = useCallback(() => {
     setFlowData((prev) => {
       // Clean up any local Blob URL when resetting the UI flow
       if (prev.profile?.avatarUrl?.startsWith('blob:')) {
@@ -58,19 +66,29 @@ export function AuthFlowProvider({ children }) {
       }
       return initialFlowState
     })
-  }
+  }, [])
+
+  const contextValue = useMemo(
+    () => ({
+      flowData,
+      updateFlowData,
+      resetFlowData,
+      authToast,
+      showAuthToast,
+      dismissAuthToast,
+    }),
+    [
+      flowData,
+      updateFlowData,
+      resetFlowData,
+      authToast,
+      showAuthToast,
+      dismissAuthToast,
+    ],
+  )
 
   return (
-    <AuthFlowContext.Provider
-      value={{
-        flowData,
-        updateFlowData,
-        resetFlowData,
-        authToast,
-        showAuthToast,
-        dismissAuthToast,
-      }}
-    >
+    <AuthFlowContext.Provider value={contextValue}>
       {children}
     </AuthFlowContext.Provider>
   )

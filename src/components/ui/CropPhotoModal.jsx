@@ -3,7 +3,7 @@ import Cropper from 'react-easy-crop'
 import 'react-easy-crop/react-easy-crop.css'
 import { Image as ImageIcon } from '@phosphor-icons/react'
 
-import sampleAvatar from '../../assets/sample-avatar.png'
+import sampleAvatar from '../../assets/sample-avatar.jpg'
 import { getCroppedBlobUrl } from '../../utils/cropImage'
 import { Button } from './Button'
 

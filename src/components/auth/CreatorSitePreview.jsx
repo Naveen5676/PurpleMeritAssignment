@@ -11,7 +11,7 @@ import {
   Sparkle,
   VideoCamera,
 } from '@phosphor-icons/react'
-import sampleAvatar from '../../assets/sample-avatar.png'
+import sampleAvatar from '../../assets/sample-avatar.jpg'
 import { getWebsiteTheme } from '../../constants/websiteTheme'
 
 const HIGHLIGHTS = ['Yoga', 'Recipes', 'Studio', 'Q&A', 'Travel', 'Tips']
